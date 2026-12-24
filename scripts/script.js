@@ -1,7 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
   const html = document.documentElement;
+  const renderIcons = () => {
+    if (window.lucide) window.lucide.createIcons();
+  };
+  const setControlIcon = (control, name) => {
+    control.innerHTML = `<i data-lucide="${name}" aria-hidden="true"></i>`;
+    renderIcons();
+  };
+
   const initializeThemeToggle = () => {
-    const themeToggle = document.querySelector('.bi-brightness-high, .bi-moon');
+    const themeToggle = document.querySelector('[data-theme-toggle]');
     if (!themeToggle || themeToggle.dataset.themeInitialized === 'true') return;
 
     themeToggle.dataset.themeInitialized = 'true';
@@ -11,8 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedTheme) {
       html.setAttribute('data-theme', savedTheme);
     }
-    themeToggle.classList.toggle('bi-moon', html.getAttribute('data-theme') === 'dark');
-    themeToggle.classList.toggle('bi-brightness-high', html.getAttribute('data-theme') !== 'dark');
+    setControlIcon(themeToggle, html.getAttribute('data-theme') === 'dark' ? 'moon' : 'sun');
 
     // クリックでテーマ切替
     themeToggle.addEventListener('click', () => {
@@ -20,22 +27,23 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isDark) {
         html.removeAttribute('data-theme');
         localStorage.setItem('theme', 'light');
-        themeToggle.classList.remove('bi-moon');
-        themeToggle.classList.add('bi-brightness-high');
+        setControlIcon(themeToggle, 'sun');
       } else {
         html.setAttribute('data-theme', 'dark');
         localStorage.setItem('theme', 'dark');
-        themeToggle.classList.remove('bi-brightness-high');
-        themeToggle.classList.add('bi-moon');
+        setControlIcon(themeToggle, 'moon');
       }
     });
   };
 
   initializeThemeToggle();
-  document.addEventListener('footerLoaded', initializeThemeToggle);
+  document.addEventListener('footerLoaded', () => {
+    initializeThemeToggle();
+    renderIcons();
+  });
 
   const initializeFlashlightToggle = () => {
-    const flashlightToggle = document.querySelector('.bi-vignette');
+    const flashlightToggle = document.querySelector('[data-flashlight-toggle]');
     if (!flashlightToggle || flashlightToggle.dataset.flashlightInitialized === 'true') return;
 
     flashlightToggle.dataset.flashlightInitialized = 'true';
@@ -51,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initializeFlashlightToggle();
   document.addEventListener('footerLoaded', initializeFlashlightToggle);
+  renderIcons();
 
   // copyLink ボタンの処理
   const copyLinkBtn = document.getElementById('copylink');
@@ -58,7 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
     copyLinkBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(window.location.href)
         .then(() => {
-          copyLinkBtn.textContent = 'コピーしました';
+          copyLinkBtn.innerHTML = '<i data-lucide="link-interlocked" aria-hidden="true"></i> コピーしました';
+          renderIcons();
         })
         .catch(err => {
           console.error('コピーに失敗しました:', err);
@@ -105,7 +115,8 @@ document.addEventListener('DOMContentLoaded', () => {
     likeButton.disabled = true;
     likeButton.style.cursor = 'not-allowed';
     const originalText = likeButton.innerHTML;
-    likeButton.innerHTML = '<i class="bi bi-suit-heart"></i> 送信中…';
+    likeButton.innerHTML = '<i class="inline-icon" data-lucide="heart" aria-hidden="true"></i> 送信中…';
+    window.lucide?.createIcons();
 
     try {
       const response = await fetch(GAS_URL, {
@@ -120,7 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (data.likeCount !== undefined) {
         likeCountSpan.textContent = data.likeCount;
         localStorage.setItem(`liked_${articleId}`, 'true');
-        likeButton.innerHTML = '<i class="bi bi-suit-heart-fill"></i> いいね済み';
+        likeButton.innerHTML = '<i class="inline-icon" data-lucide="heart" aria-hidden="true"></i> いいね済み';
+        window.lucide?.createIcons();
         likeButton.style.cursor = 'not-allowed';
       }
     } catch (error) {
@@ -139,7 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 既にいいね済みかローカルストレージでチェック
   if (localStorage.getItem(`liked_${articleId}`) === 'true') {
     likeButton.disabled = true;
-    likeButton.innerHTML = '<i class="bi bi-suit-heart-fill "></i> いいね済み';
+    likeButton.innerHTML = '<i class="inline-icon" data-lucide="heart" aria-hidden="true"></i> いいね済み';
+    window.lucide?.createIcons();
     likeButton.style.cursor = 'not-allowed';
   } else {
     // まだいいねしていなければ、クリックイベントを設定
@@ -148,4 +161,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ページ読み込み時に現在のいいね数を取得・表示
   fetchCurrentLikes();
+  window.lucide?.createIcons();
 });

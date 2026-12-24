@@ -4,43 +4,85 @@
 <head prefix="og: https://ogp.me/ns#">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ei-max.net</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <title>Pkw</title>
     <meta name="description" content="私は誰か、何をしているのか、そして思ったことを書く">
     <meta property="og:type" content="blog">
-    <meta property="og:url" content="https://ei-max.net" >
-    <meta property="og:title" content="ei-max.net" >
-    <meta property="og:description" content=" 私は誰か、何をしているのか、そして思ったことを書く" >
+    <meta property="og:url" content="https://ei-max.net">
+    <meta property="og:title" content="Pkw">
+    <meta property="og:description" content=" 私は誰か、何をしているのか、そして思ったことを書く">
     <link rel="stylesheet" href="styles/style.css">
-
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
     <script>
         // 保存されているテーマを取得
         const theme = localStorage.getItem('theme') || 'light';
         document.documentElement.dataset.theme = theme;
     </script>
+    <style>
+        main {margin-top: 7vh;}
+    </style>
 </head>
 
 <body>
     <div id="header"></div>
     <main>
-        <h1>About me</h1>
-        <p>高校生です。<br>CSSを好んで書きます。<span class="spacer"></span>
-            物事に取り組んでから3日で飽きるような人間です。
-            <span class="spacer"></span>コードを書く理由は至って簡単それは「自己満足」です。特に承認欲求でやってるとかではありません。
+        <div id="profile">
+            <img src="/image/icon.webp">
+            <h1>Pokawasa</h1>
+        </div>
+        <p>役に立つツールか、特に役に立たないナニカを作っております。<br><a class="links" href="https://bsky.app/profile/335019.f5.si">Bluesky</a>
+            で写真や変な独り言などポストしています。
         </p>
-        <h1>What I'm doing</h1>
-        <p>何かの制作に取り組んでいます。<br>他人のWebサイト制作の手伝いや、アドバイスなどもします。</p>
-        <h1>How to stalk me</h1>
-        <a href="https://github.com/eimax9668" class="links">GitHub</a><span class="spacer"></span>
-        <a href="https://scratch.mit.edu/users/ei-max" class="links">Scratch</a><span class="spacer"></span>
-        <a href="https://bsky.app/profile/335019.f5.si" class="links">Bluesky</a>
-        <h1>Mutual link</h1>
-        <a href="https://kurogehome.f5.si/" class="links">KurogeHome</a>
+        <table class="works-table">
+            <thead>
+                <tr>
+                    <th scope="col">プロジェクト</th>
+                    <th scope="col">概要</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row"><a href="https://cardknot.f5.si" class="links">CardKnot</a></th>
+                    <td>直感的につなぎ合わせる思考整理ツール</td>
+                </tr>
+                <tr>
+                    <th scope="row"><a href="/works/typespark.html" class="links">TypeSpark</a></th>
+                    <td>タイピング体験を拡張するデスクトップアクセサリー</td>
+                </tr>
+                <tr>
+                    <th scope="row"><a href="/skyscope/index.html" class="links">SkyScope</a></th>
+                    <td>Blueskyの投稿を可視化するWebアプリ</td>
+                </tr>
+                <tr>
+                    <th scope="row"><a href="https://github.com/eimax9668/WideDrop" class="links">WideDrop</a></th>
+                    <td>Google Chatでファイルを添付しやすくする拡張機能</td>
+                </tr>
+                <tr>
+                    <th scope="row"><a href="/denkou/index.html" class="links">電光掲示板ジェネレーター</a></th>
+                    <td>電光掲示板風のテキスト画像を生成するWebアプリ</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="menu">
+            <a href="/diaries/diary.html"><i class="menu-icon" data-lucide="notebook" aria-hidden="true"></i><span
+                    class="menu-label">Notes</span></a>
+            <a href="/profile.html"><i class="menu-icon" data-lucide="user-round" aria-hidden="true"></i><span
+                    class="menu-label">Profile</span></a>
+            <a href="/photos.html"><i class="menu-icon" data-lucide="camera" aria-hidden="true"></i><span
+                    class="menu-label">Photos</span></a>
+        </div>
         <div id="footer"></div>
+
     </main>
+    <section class="ascii-ocean" aria-hidden="true">
+        <canvas id="ascii-ocean-canvas"></canvas>
+    </section>
     <script src="/scripts/script.js" defer></script>
     <script src="/scripts/header.js" defer></script>
+    <script src="/scripts/ocean.js" defer></script>
 </body>
 
 </html>

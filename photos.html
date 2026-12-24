@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <title>Pkw</title>
+    <meta name="description" content="私は誰か、何をしているのか、そして思ったことを書く">
+    <meta property="og:type" content="blog">
+    <meta property="og:url" content="https://ei-max.net">
+    <meta property="og:title" content="Pkw">
+    <meta property="og:description" content=" 私は誰か、何をしているのか、そして思ったことを書く">
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+
+    <script>
+        // 保存されているテーマを取得
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.dataset.theme = theme;
+    </script>
+    <style>
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 2rem 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .polaroid {
+            display: block;
+            width: 100%;
+            margin: 0;
+            color: #333;
+            padding: 0;
+            border: 0;
+            background: none;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            perspective: 1000px;
+            rotate: random(-1deg, 1deg);
+            translate: 0 random(-24px, 24px);
+            scale: random(0.95, 1.00);
+        }
+
+        .polaroid-inner {
+            position: relative;
+            display: grid;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .polaroid-face {
+            grid-area: 1 / 1;
+            padding: 0.75rem 0.75rem 1rem;
+            border-radius: 0.5rem;
+            background: light-dark(#fff, #f3f0e9);
+            box-shadow: 0 5px 15px rgb(0 0 0 / 18%);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .polaroid-front {
+            position: relative;
+        }
+
+        .polaroid-back {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotateY(180deg);
+            background-image: repeating-linear-gradient(transparent 0,
+                    transparent 1.65rem,
+                    rgb(65 109 192 / 14%) 1.7rem);
+        }
+
+        .polaroid.is-flipped .polaroid-inner {
+            transform: rotateY(180deg);
+        }
+
+        .polaroid:focus-visible {
+            outline: 3px solid #416dc0;
+            outline-offset: 6px;
+            border-radius: 0.6rem;
+        }
+
+        .polaroid-back-title {
+            display: block;
+            margin: 0 0 1.2rem;
+            font-size: var(--font-size-lg);
+            text-align: center;
+        }
+
+        .polaroid-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .polaroid-meta+.polaroid-meta {
+            margin-top: 0.8rem;
+        }
+
+        .polaroid-meta-label {
+            color: #666;
+            font-size: var(--font-size-sm);
+        }
+
+        .polaroid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+
+        .polaroid-caption {
+            display: block;
+            padding-top: 0.8rem;
+            text-align: center;
+            font-size: var(--font-size-base);
+        }
+
+        @media (max-width: 520px) {
+            .photo-gallery {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.5rem;
+                max-width: 340px;
+                margin-inline: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .polaroid-inner {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <main>
+        <h1>Photos</h1>
+        <p>カードをクリックすると裏面が見られます。<br>
+            写真の無断転載・二次利用を禁止します。</p>
+        <section class="photo-gallery" aria-label="写真集">
+            <button class="polaroid" type="button" aria-pressed="false" aria-label="桜。撮影日: 2026年4月2日。メモ: 桜を撮影。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_0954.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">桜</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">桜</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2026-04-02">2026年4月2日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">アップで撮ろうと思うと難しい</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <button class="polaroid" type="button" aria-pressed="false"
+                aria-label="山中湖。撮影日: 2026年5月5日。メモ: 山中湖を訪れた日の一枚。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_1271.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">山中湖</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">山中湖</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2026-05-05">2026年5月5日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">どうやらここからだと富士山は見えないようだ</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <button class="polaroid" type="button" aria-pressed="false"
+                aria-label="ミュンヘン新市庁舎。撮影日: 2026年8月18日。メモ: ミュンヘンの街角で。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_2407.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">ミュンヘン新市庁舎</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">ミュンヘン新市庁舎</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2026-08-18">2026年8月18日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">仕掛け時計がある。上演時間は長いからちょっと遅れても大丈夫</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <button class="polaroid" type="button" aria-pressed="false"
+                aria-label="ノイシュバンシュタイン城。撮影日: 2026年8月21日。メモ: ノイシュバンシュタイン城を訪問。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_2549.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">ノイシュバンシュタイン城</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">ノイシュバンシュタイン城</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2026-08-21">2026年8月21日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">残念ながら曇っておりました</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <button class="polaroid" type="button" aria-pressed="false"
+                aria-label="ニンフェンブルク城。撮影日: 2026年8月19日。メモ: ニンフェンブルク城を訪問。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_2496.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">ニンフェンブルク城</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">ニンフェンブルク城</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2026-08-19">2026年8月19日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">人間慣れした鳥がいる</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <button class="polaroid" type="button" aria-pressed="false" aria-label="海。撮影日: 2026年12月19日。メモ: 海辺の風景。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_3535.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">海</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">海</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2026-12-19">2026年12月19日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">靴と靴下が濡れた</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <button class="polaroid" type="button" aria-pressed="false"
+                aria-label="オペラハウス。撮影日: 2025年8月25日。メモ: オペラハウス。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_8293.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">オペラハウス</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">オペラハウス</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2025-08-25">2025年8月25日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">中には入っていない</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+            <button class="polaroid" type="button" aria-pressed="false"
+                aria-label="ブルーマウンテンズ。撮影日: 2025年8月26日。メモ: ブルーマウンテンズの風景。裏面を表示">
+                <span class="polaroid-inner">
+                    <span class="polaroid-face polaroid-front">
+                        <img src="/image/IMG_8403.webp" alt="" loading="lazy" decoding="async">
+                        <span class="polaroid-caption">ブルーマウンテンズ</span>
+                    </span>
+                    <span class="polaroid-face polaroid-back" aria-hidden="true">
+                        <span class="polaroid-back-title">ブルーマウンテンズ</span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">撮影日</span>
+                            <time datetime="2025-08-26">2025年8月26日</time>
+                        </span>
+                        <span class="polaroid-meta">
+                            <span class="polaroid-meta-label">メモ</span>
+                            <span class="polaroid-note">呼吸するだけで心が洗われる気分</span>
+                        </span>
+                    </span>
+                </span>
+            </button>
+        </section>
+        <div id="footer"></div>
+    </main>
+    <script src="/scripts/script.js" defer></script>
+    <script src="/scripts/header.js" defer></script>
+    <script>
+        document.querySelectorAll('.polaroid').forEach((photo) => {
+            const label = photo.querySelector('.polaroid-caption').textContent.trim();
+            const date = photo.querySelector('time').textContent.trim();
+            const note = photo.querySelector('.polaroid-note').textContent.trim();
+
+            photo.addEventListener('click', () => {
+                const isFlipped = photo.classList.toggle('is-flipped');
+                photo.setAttribute('aria-pressed', String(isFlipped));
+                photo.setAttribute(
+                    'aria-label',
+                    `${label}。撮影日: ${date}。メモ: ${note}。${isFlipped ? '表面を表示' : '裏面を表示'}`
+                );
+            });
+        });
+    </script>
+</body>
+
+</html>

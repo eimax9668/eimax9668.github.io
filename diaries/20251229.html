@@ -4,27 +4,30 @@
 <head prefix="og: https://ogp.me/ns#">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>英検2級 - ei-max.net</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+    <title>英検2級 - Pkw</title>
     <meta name="description" content="私は誰か、何をしているのか、そして思ったことを書く">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://ei-max.net/diaries/20251229.html" />
-    <meta property="og:title" content="英検2級 - ei-max.net" />
+    <meta property="og:title" content="英検2級 - Pkw" />
     <meta property="og:description" content="私は誰か、何をしているのか、そして思ったことを書く" />
     <link rel="stylesheet" href="/styles/style.css">
 
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script>
         // 保存されているテーマを取得
         const theme = localStorage.getItem('theme') || 'light';
         document.documentElement.dataset.theme = theme;
     </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>lucide.createIcons();</script>
 </head>
 
 <body>
     <div id="header"></div>
     <main>
         <article>
+            <a href="diary.html">← Notes</a>
             <h1 class="blog_h1">英検2級</h1>
             <h2 class="blog_h2"><time datetime="2025-12-29">2025年12月29日</time></h2>
             <h3>準2級から2級への壁</h3>
@@ -43,9 +46,9 @@
 
 </article>
         <div class="blog_menu">
-            <a href="javascript:copyLink()" class="links" id="copylink">リンクをコピー</a>
+            <a href="javascript:copyLink()" class="links" id="copylink"><i data-lucide="link-interlocked" aria-hidden="true"></i> リンクをコピー</a>
             <div class="like-container" data-article-id="post-2025-12-29">
-                <button class="like-button links" aria-label="いいねボタン"><i class="bi bi-suit-heart"></i> いいね</button>
+                <button class="like-button links" aria-label="いいねボタン"><i class="inline-icon" data-lucide="heart" aria-hidden="true"></i> いいね</button>
                 <span class="like-count"> </span>
             </div>
         </div>
@@ -53,6 +56,7 @@
     </main>
     <script src="/scripts/script.js" defer></script>
     <script src="/scripts/header.js" defer></script>
+    <script type="module" src="/scripts/japanese-typesetting.js"></script>
 </body>
 
 </html>
