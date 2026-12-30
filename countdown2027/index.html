@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown2027 - Pkw</title>
+    <meta name="description" content="2027年まであといくつですか - Pkw">
+    <meta name="theme-color" content="#222222">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ei-max.net/countdown2027">
+    <meta property="og:title" content="2027年まであといくつですか - Pkw">
+    <meta property="og:description" content="2027年まであといくつですか - Pkw">
+    <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <div id="year-watermark" class="year-watermark" aria-hidden="true">2027</div>
+
+    <main class="countdown-container">
+        <div class="countdown-wrapper" role="group" aria-label="2027年までの残り時間">
+            <div class="time-unit">
+                <div id="hours" class="countdown-digit" role="button" tabindex="0" aria-label="時間">00</div>
+            </div>
+            <div class="time-unit">
+                <div id="minutes" class="countdown-digit" role="button" tabindex="0" aria-label="分">00</div>
+            </div>
+            <div class="time-unit">
+                <div id="seconds" class="countdown-digit" role="button" tabindex="0" aria-label="秒">00</div>
+            </div>
+        </div>
+        <div id="countdown-message" class="message" aria-live="polite"></div>
+        <div id="hint" class="hint" hidden></div>
+    </main>
+
+    <div class="toolbar">
+        <button class="theme-btn" id="hint-toggle" title="ヒント表示" aria-pressed="false">
+            <i data-lucide="circle-help" aria-hidden="true"></i>
+        </button>
+        <button class="theme-btn" id="sound-toggle" title="サウンド" aria-pressed="false">
+            <i data-lucide="volume-x" aria-hidden="true"></i>
+        </button>
+        <button class="theme-btn" id="fullscreen-toggle" title="全画面">
+            <i data-lucide="maximize" aria-hidden="true"></i>
+        </button>
+        <button class="theme-btn" id="theme-toggle" title="テーマ切り替え">
+            <i data-lucide="paint-bucket" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <button class="theme-btn pong-exit" id="pong-exit" title="ゲームをやめる (Esc)">
+        <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+
+    <canvas id="fireworks-canvas"></canvas>
+    <canvas id="pong-canvas"></canvas>
+    <div id="game-start-countdown" class="game-start-countdown"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

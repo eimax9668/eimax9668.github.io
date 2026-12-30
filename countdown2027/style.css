@@ -1,0 +1,420 @@
+:root{
+    --digit-color: rgb(255, 123, 0); /* オレンジのLED風 */
+    --bg-color: #222;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-color);
+    margin: 0;
+    font-family: 'Space Grotesk', 'M PLUS 1', monospace;
+    font-feature-settings: "tnum";
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* 背景にうっすら年号 */
+.year-watermark {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(120px, 38vw, 600px);
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+    .year-watermark {
+        -webkit-text-stroke: 6px color-mix(in srgb, var(--digit-color) 14%, transparent);
+    }
+}
+
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#pong-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 102;
+    display: none;
+    background: transparent;
+    touch-action: none;
+}
+
+#game-start-countdown {
+    position: fixed;
+    top: 15%;
+    left: 0;
+    width: 100%;
+    z-index: 103;
+    align-items: center;
+    text-align: center;
+    font-family: 'Space Grotesk', monospace;
+    font-size: clamp(48px, 9vw, 120px);
+    font-weight: bold;
+    color: var(--digit-color);
+    text-shadow: 0 0 20px var(--digit-color), 0 0 40px var(--digit-color), 0 0 60px var(--digit-color);
+    pointer-events: none;
+    display: none;
+    animation: gameCountdownPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes gameCountdownPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.9;
+    }
+}
+
+.countdown-container {
+    position: relative;
+    z-index: 101;
+    text-align: center;
+    pointer-events: none;
+}
+
+.countdown-container .countdown-digit {
+    pointer-events: auto;
+}
+
+.countdown-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.label {
+    font-size: 1.5vw;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 300;
+}
+
+.countdown-digit {
+    font-family: 'Space Grotesk', monospace;
+    font-size: clamp(20px, 8vw, 200px);
+    color: var(--digit-color);
+    text-shadow: 0 0 5px var(--digit-color), 0 0 15px var(--digit-color), 0 0 25px var(--digit-color);
+    padding: 20px 30px;
+    background-color: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(2px);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    min-width: 120px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: 0.3s;
+}
+
+.countdown-digit:hover {
+    transform: scale(1.05);
+}
+
+.countdown-digit:focus-visible {
+    outline: 3px solid var(--digit-color);
+    outline-offset: 4px;
+}
+
+/* クリックした瞬間の押し込み */
+.countdown-digit.clicked {
+    transform: scale(0.95);
+    transition-duration: 0.08s;
+}
+
+/* 数字が切り替わった瞬間、枠が一瞬光る */
+/*.countdown-digit.changed {
+    animation: digitFlash 0.5s ease-out;
+}
+
+@keyframes digitFlash {
+    from {
+        border-color: var(--digit-color);
+    }
+    to {
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+}*/
+
+/* 順番を飛ばしてクリックしたときのダメ出し */
+.countdown-digit.denied {
+    animation: deny 0.3s;
+}
+
+@keyframes deny {
+    0%, 100% { translate: 0 0; }
+    20% { translate: -8px 0; }
+    40% { translate: 8px 0; }
+    60% { translate: -5px 0; }
+    80% { translate: 5px 0; }
+}
+
+.countdown-digit.completed{
+    border: 3px solid var(--digit-color);
+}
+body.finished .countdown-digit.completed{
+    border: 3px solid var(--digit-color);
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* 残り10秒 */
+body.urgent #seconds {
+    animation: urgentPulse 1s ease-in-out infinite;
+}
+
+@keyframes urgentPulse {
+    0% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.12);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.message {
+    margin-top: 30px;
+    font-size: clamp(20px, 4vw, 60px);
+    color: var(--digit-color);
+    text-shadow: 0 0 10px var(--digit-color), 0 0 20px var(--digit-color);
+    animation: pulse 2s ease-in-out infinite;
+    white-space: pre-wrap;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* ヒント表示 */
+.hint {
+    margin-top: 24px;
+    font-size: clamp(12px, 1.6vw, 20px);
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+}
+
+/* 画面右下のボタン群 */
+.toolbar {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 110;
+    display: flex;
+    gap: 12px;
+}
+
+.theme-btn {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--digit-color);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    touch-action: manipulation;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.theme-btn:focus-visible {
+    outline: 3px solid var(--digit-color);
+    outline-offset: 3px;
+}
+
+.theme-btn[aria-pressed="true"] {
+    border-color: var(--digit-color);
+}
+
+.theme-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+/* ピンポン中の終了ボタン */
+.pong-exit {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 110;
+    display: none;
+}
+
+/* テーマカラー */
+body[data-theme="orange"] {
+    --digit-color: rgb(255, 123, 0);
+    --bg-color: #222;
+}
+
+body[data-theme="blue"] {
+    --digit-color: rgb(0, 162, 255);
+    --bg-color: #1a1a2e;
+}
+
+body[data-theme="green"] {
+    --digit-color: rgb(0, 255, 123);
+    --bg-color: #0a1a0a;
+}
+
+body[data-theme="purple"] {
+    --digit-color: rgb(200, 100, 255);
+    --bg-color: #1a0a1a;
+}
+
+body[data-theme="red"] {
+    --digit-color: rgb(255, 50, 50);
+    --bg-color: #2e1a1a;
+}
+
+body[data-theme="cyan"] {
+    --digit-color: rgb(0, 255, 255);
+    --bg-color: #0a1a1a;
+}
+
+body[data-theme="pink"] {
+    --digit-color: rgb(255, 80, 170);
+    --bg-color: #2a1020;
+}
+
+body[data-theme="gold"] {
+    --digit-color: rgb(255, 200, 40);
+    --bg-color: #221a08;
+}
+
+@media (max-width: 768px) {
+    .countdown-wrapper {
+        gap: 10px;
+    }
+    
+    .countdown-digit {
+        font-size: clamp(15px, 12vw, 150px);
+        padding: 15px;
+        min-width: 80px;
+    }
+    
+    .label {
+        font-size: 3vw;
+    }
+    
+    .toolbar {
+        bottom: 20px;
+        right: 20px;
+        gap: 8px;
+    }
+    
+    .theme-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .pong-exit {
+        top: 12px;
+        right: 12px;
+    }
+}
+
+/* 動きが苦手な人向け */
+@media (prefers-reduced-motion: reduce) {
+    .message,
+    #game-start-countdown,
+    body.urgent #seconds,
+    .countdown-digit.changed {
+        animation: none;
+    }
+
+    .countdown-digit,
+    .theme-btn {
+        transition: none;
+    }
+}
