@@ -1000,19 +1000,10 @@ function initToolbar() {
 
 // タイトルや年号を目標の年に合わせる
 function applyYearToDocument() {
-  const title = `${TARGET.year}年まであといくつですか - ei-max.net`;
-  document.title = title;
-  [
-    ['meta[name="description"]', title],
-    ['meta[property="og:title"]', title],
-    ['meta[property="og:description"]', title]
-  ].forEach(([selector, value]) => {
-    const meta = document.querySelector(selector);
-    if (meta) meta.setAttribute('content', value);
-  });
   $('year-watermark').textContent = TARGET.year;
   document.querySelector('.countdown-wrapper').setAttribute('aria-label', `${TARGET.year}年までの残り時間`);
 }
+
 
 /* =========================================================
    初期化
