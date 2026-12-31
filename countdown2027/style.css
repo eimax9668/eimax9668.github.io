@@ -1,6 +1,6 @@
 :root{
     --digit-color: rgb(255, 123, 0); /* オレンジのLED風 */
-    --bg-color: #222;
+    --bg-color: #111;
 }
 
 [hidden] {
@@ -15,7 +15,7 @@ body {
     min-height: 100dvh;
     background-color: var(--bg-color);
     margin: 0;
-    font-family: 'Space Grotesk', 'M PLUS 1', monospace;
+    font-family: 'Host Grotesk', 'IBM Plex Sans JP', monospace;
     font-feature-settings: "tnum";
     position: relative;
     overflow: hidden;
@@ -45,7 +45,7 @@ body {
 
 @supports (color: color-mix(in srgb, red 10%, transparent)) {
     .year-watermark {
-        -webkit-text-stroke: 6px color-mix(in srgb, var(--digit-color) 14%, transparent);
+        -webkit-text-stroke: 5px color-mix(in srgb, var(--digit-color) 14%, transparent);
     }
 }
 
@@ -89,7 +89,6 @@ body {
     z-index: 103;
     align-items: center;
     text-align: center;
-    font-family: 'Space Grotesk', monospace;
     font-size: clamp(48px, 9vw, 120px);
     font-weight: bold;
     color: var(--digit-color);
@@ -143,15 +142,14 @@ body {
 }
 
 .countdown-digit {
-    font-family: 'Space Grotesk', monospace;
     font-size: clamp(20px, 8vw, 200px);
     color: var(--digit-color);
-    text-shadow: 0 0 5px var(--digit-color), 0 0 15px var(--digit-color), 0 0 25px var(--digit-color);
+    text-shadow: 0 0 3px var(--digit-color), 0 0 10px var(--digit-color), 0 0 20px var(--digit-color);
     padding: 20px 30px;
     background-color: rgba(255, 255, 255, 0.01);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(2px);
-    border: 3px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     min-width: 120px;
     position: relative;
@@ -181,20 +179,6 @@ body {
     transform: scale(0.95);
     transition-duration: 0.08s;
 }
-
-/* 数字が切り替わった瞬間、枠が一瞬光る */
-/*.countdown-digit.changed {
-    animation: digitFlash 0.5s ease-out;
-}
-
-@keyframes digitFlash {
-    from {
-        border-color: var(--digit-color);
-    }
-    to {
-        border-color: rgba(255, 255, 255, 0.2);
-    }
-}*/
 
 /* 順番を飛ばしてクリックしたときのダメ出し */
 .countdown-digit.denied {
@@ -289,7 +273,7 @@ body.urgent #seconds {
     display: grid;
     place-items: center;
     border-radius: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
     background-color: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -333,42 +317,42 @@ body.urgent #seconds {
 /* テーマカラー */
 body[data-theme="orange"] {
     --digit-color: rgb(255, 123, 0);
-    --bg-color: #222;
+    --bg-color: #111;
 }
 
 body[data-theme="blue"] {
     --digit-color: rgb(0, 162, 255);
-    --bg-color: #1a1a2e;
+    --bg-color: #10101b;
 }
 
 body[data-theme="green"] {
     --digit-color: rgb(0, 255, 123);
-    --bg-color: #0a1a0a;
+    --bg-color: #08140a;
 }
 
 body[data-theme="purple"] {
     --digit-color: rgb(200, 100, 255);
-    --bg-color: #1a0a1a;
+    --bg-color: #140814;
 }
 
 body[data-theme="red"] {
     --digit-color: rgb(255, 50, 50);
-    --bg-color: #2e1a1a;
+    --bg-color: #1b1010;
 }
 
 body[data-theme="cyan"] {
     --digit-color: rgb(0, 255, 255);
-    --bg-color: #0a1a1a;
+    --bg-color: #081414;
 }
 
 body[data-theme="pink"] {
     --digit-color: rgb(255, 80, 170);
-    --bg-color: #2a1020;
+    --bg-color: #1a0c14;
 }
 
 body[data-theme="gold"] {
     --digit-color: rgb(255, 200, 40);
-    --bg-color: #221a08;
+    --bg-color: #181309;
 }
 
 @media (max-width: 768px) {

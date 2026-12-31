@@ -227,44 +227,92 @@ class Firework {
     this.x = x;
     this.y = y;
     this.particles = [];
-    this.colors = [getThemeColor(), '#ffffff'];
+    this.age = 0;
+    this.burstColor = getThemeColor();
+    this.colors = [this.burstColor, '#fff4cf', '#ffffff', '#ffb347'];
+    this.flashLife = 9;
 
-    for (let i = 0; i < 50; i++) {
-      const angle = (Math.PI * 2 * i) / 50;
-      const speed = Math.random() * 5 + 2;
+    // Several rings make the burst feel fuller while keeping a crisp silhouette.
+    const rings = [
+      { count: 28, speed: [3.1, 5.4], size: [1.1, 2.1], life: [52, 76] },
+      { count: 14, speed: [1.6, 3.2], size: [1.5, 2.8], life: [38, 58] }
+    ];
+    rings.forEach((ring, ringIndex) => {
+      for (let i = 0; i < ring.count; i++) {
+        const angle = (Math.PI * 2 * i) / ring.count + (Math.random() - 0.5) * 0.08;
+        const speed = ring.speed[0] + Math.random() * (ring.speed[1] - ring.speed[0]);
+        const life = ring.life[0] + Math.random() * (ring.life[1] - ring.life[0]);
+        this.particles.push({
+          x: this.x, y: this.y, px: this.x, py: this.y,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          life, maxLife: life, size: ring.size[0] + Math.random() * (ring.size[1] - ring.size[0]),
+          color: ringIndex === 0 && Math.random() < 0.55 ? this.burstColor : this.colors[Math.floor(Math.random() * this.colors.length)],
+          gravity: ringIndex === 0 ? 0.045 : 0.035,
+          drag: 0.982 + Math.random() * 0.009
+        });
+      }
+    });
+
+    // A few fine sparks arrive just after the main burst.
+    for (let i = 0; i < 6; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.2 + Math.random() * 4.2;
       this.particles.push({
-        x: this.x,
-        y: this.y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        life: 60,
-        color: this.colors[Math.floor(Math.random() * this.colors.length)]
+        x: this.x, y: this.y, px: this.x, py: this.y,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        life: 36 + Math.random() * 30, maxLife: 66, size: 0.8 + Math.random() * 1.2,
+        color: '#ffffff', gravity: 0.025, drag: 0.987, delay: 5 + Math.random() * 8
       });
     }
   }
 
   update() {
-    this.particles = this.particles.map(p => {
+    this.age++;
+    this.flashLife = Math.max(0, this.flashLife - 1);
+    this.particles = this.particles.filter(p => {
+      if (p.delay > 0) {
+        p.delay--;
+        return true;
+      }
+      p.px = p.x;
+      p.py = p.y;
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.2;
-      p.vx *= 0.98;
-      p.vy *= 0.98;
+      p.vy += p.gravity;
+      p.vx *= p.drag;
+      p.vy *= p.drag;
       p.life--;
-      return p;
-    }).filter(p => p.life > 0);
+      return p.life > 0;
+    });
   }
 
   draw(ctx) {
-    this.particles.forEach(p => {
+    if (this.flashLife > 0) {
+      const alpha = this.flashLife / 9;
+      const radius = (9 - this.flashLife) * 2.4 + 5;
       ctx.save();
-      ctx.globalAlpha = p.life / 60;
-      ctx.fillStyle = p.color;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.arc(this.x, this.y, radius, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+    }
+
+    ctx.save();
+    this.particles.forEach(p => {
+      if (p.delay > 0) return;
+      const progress = p.life / p.maxLife;
+      ctx.globalAlpha = Math.min(1, progress * 1.4);
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = Math.max(0.65, p.size * progress);
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
     });
+    ctx.restore();
   }
 
   isDead() {
@@ -333,7 +381,7 @@ function launchFirework(x, y) {
   const canvas = $('fireworks-canvas');
   const fireworkX = x !== undefined ? x : Math.random() * canvas.width;
   const fireworkY = y !== undefined ? y : Math.random() * canvas.height * 0.5;
-  if (fireworks.length > 40) fireworks.shift(); // 連打しても重くならないように
+  if (fireworks.length >= 20) fireworks.shift(); // 連打時の描画負荷を抑える
   fireworks.push(new Firework(fireworkX, fireworkY));
 }
 
@@ -1000,7 +1048,9 @@ function initToolbar() {
 
 // タイトルや年号を目標の年に合わせる
 function applyYearToDocument() {
-  $('year-watermark').textContent = TARGET.year;
+  $('year-watermark').querySelectorAll('text').forEach(text => {
+    text.textContent = TARGET.year;
+  });
   document.querySelector('.countdown-wrapper').setAttribute('aria-label', `${TARGET.year}年までの残り時間`);
 }
 
